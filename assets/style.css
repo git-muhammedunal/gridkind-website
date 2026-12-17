@@ -1,0 +1,202 @@
+/* Gridkind sitesi: oyunun masa oyunu sahnesi. Tek görünüm (oyun gibi sabit); renkler Theme.swift'ten (oyun docs/06 §6.2). */
+:root {
+  color-scheme: dark;
+  --table: #22343C; --bar: #172429; --bar-edge: rgb(246 239 225 / .08);
+  --tray: #7A5236; --tray-side: #4E3321;
+  --tile: #FBF6EA; --tile-alt: #F4EBD8; --tile-side: #D6C6A5; --cell-line: #E5D9BF;
+  --given: #22303C; --entered: #2D5DA8;
+  --selected: #F2C14E; --selected-edge: #C99A2E; --peer: #EEDFBF; --same: #D6E2F0;
+  --hint: #D9702A; --hint-fill: #F9E0C4; --sparkle: #F5D06F;
+  --panel: #FFFBF2; --panel-side: #CDBC98; --panel-text: #22303C; --panel-2: #6B6457;
+  --on-table: #F6EFE1; --on-table-2: #B5C3C6;
+  --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --nav: 60px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--table); }
+body { margin: 0; min-height: 100svh; background: var(--table) url("grain.svg"); color: var(--on-table); font: 600 17px/1.5 var(--round); overflow-x: clip; }
+a { color: inherit; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+:focus-visible { outline: 3px solid var(--selected); outline-offset: 4px; border-radius: 12px; }
+
+/* ---------- üst çubuk (Theme.bar) ---------- */
+.nav { position: sticky; top: 0; z-index: 10; background: rgb(23 36 41 / .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--bar-edge); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--nav); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 34px; height: 34px; border-radius: 8px; }
+.nav ul { list-style: none; display: flex; align-items: center; gap: 20px; margin: 0; padding: 0; font-size: 15px; font-weight: 800; }
+.nav ul a { text-decoration: none; opacity: .8; white-space: nowrap; }
+.nav ul a:hover, .nav ul a[aria-current="page"] { opacity: 1; }
+.nav ul a[aria-current="page"] { color: var(--selected); }
+.nav ul a.btn { opacity: 1; }
+
+/* ---------- ad (GridkindWordmark) ---------- */
+.wordmark { margin: 0; font-weight: 900; font-size: 22px; line-height: 1; letter-spacing: -.01em; color: var(--on-table); white-space: nowrap; }
+.wordmark.big { font-size: clamp(44px, 11vw, 72px); }
+
+/* ---------- düğme (GameButtonStyle) ---------- */
+.btn { --face: #8A5E3E; --side: #5A3B26; --text: #fff; --edge: rgb(255 255 255 / .15); --th: 6px; --r: 18px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 12px 26px; margin-bottom: var(--th); border: 1px solid var(--edge); border-radius: var(--r);
+  background: linear-gradient(rgb(255 255 255 / .10), rgb(255 255 255 / 0) 50%), var(--face); color: var(--text);
+  font: 900 17px/1.2 var(--round); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 var(--th) 0 var(--side), 0 calc(var(--th) + 3px) 2px rgb(0 0 0 / .22);
+  transition: transform .18s var(--spring), box-shadow .18s var(--spring); }
+.btn .icon { width: 1.1em; height: 1.1em; flex: none; }
+.btn:active:not([disabled]) { transform: translateY(calc(var(--th) - 1px)); box-shadow: 0 1px 0 var(--side), 0 2px 2px rgb(0 0 0 / .22); }
+.btn.wood { --face: #8A5E3E; --side: #5A3B26; --text: #fff; }
+.btn.gold { --face: #F2C14E; --side: #B98A22; --text: #3D2A05; }
+.btn.green { --face: #7BC47F; --side: #47904C; --text: #123A1A; }
+.btn.cream { --face: #FFFBF2; --side: #CDBC98; --text: #22303C; --edge: rgb(255 255 255 / .6); background: var(--face); }
+.btn.large { --th: 7px; --r: 22px; min-height: 64px; font-size: 19px; padding: 14px 28px; }
+.btn.lang { --th: 4px; --r: 12px; min-height: 34px; min-width: 44px; padding: 4px 10px; font-size: 13px; }
+.btn[disabled] { cursor: default; }
+.btn.soon { opacity: .92; }
+@media (hover: hover) { .btn:not([disabled]):hover { filter: brightness(1.05); } }
+
+/* ---------- panel (GamePanel) ---------- */
+.panel { position: relative; padding: 24px; border-radius: 26px; background: var(--panel); color: var(--panel-text);
+  box-shadow: 0 8px 0 var(--panel-side), 0 13px 8px rgb(0 0 0 / .25); }
+.panel h2 { margin: 0 0 6px; font-size: 21px; font-weight: 900; line-height: 1.25; }
+.panel p { margin: 0; color: var(--panel-2); }
+.panel a:not(.btn) { color: var(--entered); }
+.panel .btn { margin-top: 16px; }
+
+/* ---------- giriş ---------- */
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 56px 20px 24px; }
+.logo { display: flex; align-items: flex-end; margin-bottom: 14px; }
+.logo-zeki { width: 86px; height: 88.5px; margin-right: 6px; overflow: visible; }
+.lt { display: grid; place-items: center; width: 46px; height: 50px; margin: 0 3px 5px; border-radius: 12px; background: var(--tile);
+  box-shadow: 0 5px 0 var(--tile-side); color: var(--c); font-size: 34px; font-weight: 900; line-height: 1;
+  transform: rotate(var(--r)); animation: sway 2.86s ease-in-out calc(var(--i) * -.32s) infinite; }
+@keyframes sway { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 3px; } }
+.zeki .eyes { transform-box: fill-box; transform-origin: center; animation: blink 3.6s infinite; }
+@keyframes blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(.15); } }
+.tagline { margin: 14px 0 0; max-width: 30em; color: var(--on-table-2); font-size: 19px; font-weight: 800; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 16px; margin-top: 30px; }
+
+/* ---------- masa üstü başlıklar ---------- */
+.table-h, .page-h { margin: 0 0 6px; text-align: center; font-size: clamp(26px, 5vw, 34px); font-weight: 900; line-height: 1.2; color: var(--on-table); }
+.table-p { margin: 0 auto 26px; max-width: 34em; text-align: center; color: var(--on-table-2); font-weight: 700; }
+.table-p.small { margin-top: 18px; font-size: 15px; }
+main.wrap { display: flex; flex-direction: column; gap: 64px; padding-top: 40px; padding-bottom: 80px; }
+main.page { gap: 26px; max-width: 800px; }
+
+/* ---------- tahta (BoardView) ---------- */
+.demo-grid { display: grid; gap: 34px; align-items: center; justify-items: center; }
+@media (min-width: 820px) { .demo-grid { grid-template-columns: 1.1fr 1fr; } }
+.board { width: min(100%, 440px); container-type: inline-size; }
+.tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: max(3px, 1.2cqw); padding: 2.8cqw; border-radius: 5cqw;
+  background: var(--tray); border: 1.5px solid rgb(255 255 255 / .1); box-shadow: 0 6px 0 var(--tray-side), 0 16px 8px rgb(0 0 0 / .3); }
+.box { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 2.8cqw; overflow: hidden; background: var(--tile);
+  box-shadow: 0 max(2px, .8cqw) 0 var(--tile-side); transition: background .3s; }
+.box.alt { background: var(--tile-alt); }
+.c { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-right: 1px solid var(--cell-line); border-bottom: 1px solid var(--cell-line); }
+.c:nth-child(3n) { border-right: 0; }
+.c:nth-child(n + 7) { border-bottom: 0; }
+.c b { position: relative; z-index: 1; font-size: 6.6cqw; font-weight: 700; line-height: 1; color: var(--entered); }
+.c.given b { font-weight: 900; color: var(--given); }
+.c::before { content: ""; position: absolute; inset: 7%; border-radius: 22%; opacity: 0; transition: opacity .25s, background .25s; }
+.box.focus { background: var(--hint-fill); }
+.c.same::before { background: var(--same); opacity: 1; }
+.c.sel::before { background: var(--selected); box-shadow: inset 0 0 0 2px var(--selected-edge); opacity: 1; }
+.c.ring::after { content: ""; position: absolute; inset: 8%; border-radius: 22%; box-shadow: inset 0 0 0 max(2px, .55cqw) var(--hint); }
+.c.placed b { animation: pop .38s var(--spring); }
+@keyframes pop { 0% { transform: scale(.5); } 40% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.c.spark:not(.sel)::before { animation: spark .55s ease-out var(--delay, 0s) both; }
+@keyframes spark { 0% { background: var(--sparkle); opacity: 0; transform: scale(.5); } 20% { background: var(--sparkle); opacity: .85; transform: scale(1); } 100% { background: var(--sparkle); opacity: 0; } }
+
+/* ---------- koç kartı ---------- */
+.coach { width: min(100%, 420px); }
+.coach-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.coach-zeki { width: 56px; height: 56px; }
+.badge { padding: 4px 10px; border-radius: 99px; background: var(--hint); color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .6px; text-transform: uppercase; }
+.steps { list-style: none; display: flex; gap: 6px; margin: 0 0 14px; padding: 0; font-size: 13px; font-weight: 800; color: var(--panel-2); }
+.steps li { display: flex; align-items: center; gap: 6px; flex: 1; padding: 6px 8px; border-radius: 12px; background: var(--tile-alt); transition: background .25s, color .25s; }
+.steps li span { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--tile-side); color: #fff; font-size: 12px; }
+.steps li.on { background: var(--hint-fill); color: var(--panel-text); }
+.steps li.on span { background: var(--hint); }
+.say { min-height: 4.5em; font-size: 18px; font-weight: 800; color: var(--panel-text) !important; }
+.say.fresh { animation: rise-in .35s ease-out; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } }
+.hint-btn { width: 100%; }
+
+/* ---------- ekran görüntüleri ---------- */
+.shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; scrollbar-width: thin; }
+@media (min-width: 900px) { .shots { justify-content: center; } }
+.shot { flex: none; width: 168px; margin: 0; scroll-snap-align: center; text-align: center; }
+.shot img, .shot .slot { display: block; width: 100%; aspect-ratio: 1290 / 2796; border-radius: 22px; }
+.shot img { box-shadow: 0 14px 18px rgb(0 0 0 / .3); }
+.shot .slot { border: 2px dashed rgb(246 239 225 / .22); background: rgb(0 0 0 / .12); }
+.shot figcaption { margin-top: 10px; font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--on-table-2); }
+.screens .note { margin: 0 0 18px; text-align: center; font-size: 15px; color: var(--on-table-2); }
+
+/* ---------- kart ızgaraları ---------- */
+.cards, .plans, .trio, .lessons { display: grid; gap: 30px 24px; }
+@media (min-width: 720px) { .cards, .plans, .trio { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.cards .panel, .trio .panel, .plans .panel { height: 100%; }
+.plans { margin-bottom: -40px; }
+.plan.full { background: #FFF4D6; box-shadow: 0 8px 0 #D9B462, 0 13px 8px rgb(0 0 0 / .25); }
+.ticks { list-style: none; margin: 10px 0 0; padding: 0; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-weight: 700; }
+.ticks .icon { width: 20px; height: 20px; flex: none; margin-top: 2px; padding: 3px; border-radius: 50%; background: #7BC47F; color: #123A1A; }
+.plan.full .ticks .icon { background: #F2C14E; color: #3D2A05; }
+.link-card { display: flex; flex-direction: column; align-items: flex-start; }
+.link-card .btn { margin-top: auto; padding-top: 12px; }
+.link-card p { margin-bottom: 16px; }
+
+/* ---------- nasıl oynanır ---------- */
+.lesson h2 { display: flex; align-items: center; gap: 12px; }
+.num { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--c); color: #fff; font-size: 17px; box-shadow: 0 3px 0 rgb(0 0 0 / .18); }
+.techniques h2 { margin-bottom: 4px; }
+.techniques > p { margin-bottom: 18px; }
+.tech-level { display: grid; gap: 8px 16px; padding: 14px 0; border-top: 1px solid var(--cell-line); }
+@media (min-width: 620px) { .tech-level { grid-template-columns: 112px 1fr; } }
+.lvl { justify-self: start; align-self: start; text-align: center; padding: 4px 12px; border-radius: 99px; background: var(--c); color: #fff; font-size: 13px; font-weight: 900; letter-spacing: .6px; text-transform: uppercase; }
+.tech-level ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--panel-2); }
+.tech-level strong { color: var(--panel-text); font-weight: 900; }
+
+/* ---------- metin sayfaları (destek, gizlilik) ---------- */
+.sheet { padding: clamp(22px, 5vw, 40px); }
+.sheet h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 32px); font-weight: 900; line-height: 1.2; }
+.sheet h2 { margin: 30px 0 8px; font-size: 20px; }
+.sheet p, .sheet li, .sheet dd { color: var(--panel-text); font-weight: 600; }
+.sheet p { margin: 0 0 12px; }
+.sheet ul { margin: 0 0 12px; padding-left: 22px; }
+.sheet li { margin: 4px 0; }
+.sheet .meta { color: var(--panel-2); }
+.contact { margin: 22px 0; padding: 18px 20px; border-radius: 18px; background: var(--tile-alt); }
+.contact p { margin: 0; }
+.contact .mail { font-size: 20px; font-weight: 900; word-break: break-all; }
+.faq dt { margin-top: 20px; font-weight: 900; }
+.faq dd { margin: 4px 0 0; }
+
+/* ---------- alt bilgi ---------- */
+footer { border-top: 1px solid var(--bar-edge); background: var(--bar); color: var(--on-table-2); font-size: 14px; font-weight: 700; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-top: 22px; padding-bottom: 22px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--on-table); }
+
+/* ---------- belirme ---------- */
+.js .rise { opacity: 0; transform: translateY(22px); transition: opacity .5s ease-out, transform .6s var(--spring); }
+.js .rise.in { opacity: 1; transform: none; }
+
+/* ---------- dar ekran ---------- */
+@media (max-width: 620px) {
+  .nav li.home, .brand .wordmark { display: none; }
+  .nav ul { gap: 14px; font-size: 14px; }
+  .lt { width: 38px; height: 42px; font-size: 28px; margin: 0 2px 5px; border-radius: 10px; }
+  .logo-zeki { width: 72px; height: 74px; }
+  .steps { flex-direction: column; }
+}
+@media (max-width: 360px) { .lt { width: 32px; height: 36px; font-size: 24px; } .logo-zeki { width: 60px; height: 62px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lt, .zeki .eyes, .c.placed b, .say.fresh { animation: none; }
+  .c.spark::before { animation: none; }
+  .js .rise { opacity: 1; transform: none; transition: none; }
+  .btn { transition: none; }
+  .btn:active:not([disabled]) { transform: none; filter: brightness(.92); }
+}

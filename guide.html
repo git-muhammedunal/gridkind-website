@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to play Gridkind</title>
+  <meta name="description" content="Sudoku rules, Gridkind&#x27;s controls, the three-step hint, “Why?”, master mode and the twelve techniques the coach teaches.">
+  <link rel="alternate" hreflang="en" href="https://git-muhammedunal.github.io/gridkind-website/guide.html">
+  <link rel="alternate" hreflang="tr" href="https://git-muhammedunal.github.io/gridkind-website/tr/guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://git-muhammedunal.github.io/gridkind-website/guide.html">
+  <meta name="theme-color" content="#172429">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css?v=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="assets/site.js?v=1" defer></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.png" alt=""><span class="wordmark" aria-label="Gridkind"><span aria-hidden="true">Grid<span style="color:#7BC47F">k</span><span style="color:#6FA8DC">i</span><span style="color:#F2C14E">n</span><span style="color:#E8894A">d</span></span></span></a>
+      <ul>
+        <li class="home"><a href="./">Home</a></li>
+        <li><a href="guide.html" aria-current="page">How to play</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a class="btn cream lang" href="tr/guide.html" hreflang="tr" lang="tr" title="Türkçe">TR</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap page">
+    <h1 class="page-h">How to play</h1>
+    <p class="table-p">Sudoku in a minute, then everything the coach can do for you.</p>
+    <div class="lessons">
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#4E9A5A>1</span>The rules</h2><p>Fill the 9×9 grid so that every row, every column and every 3×3 box holds the digits 1 to 9 exactly once. The dark digits are given and never change. Every Gridkind puzzle has exactly one solution and can be solved by logic alone, without guessing.</p></div></div>
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#3F7FB8>2</span>Placing digits</h2><p>Tap a cell, then tap a digit. Tapping the same digit again clears it. Prefer digit first? Press and hold a digit to lock it, then tap cells to fill them; tap the digit again to unlock. Undo and redo have no limit and your game saves itself.</p></div></div>
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#C99124>3</span>Notes</h2><p>Turn on Notes and digits go into the cell as small candidates. When you place a digit, the same digit disappears from the notes in its row, column and box (you can turn this off in settings).</p></div></div>
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#C9652A>4</span>Mistakes</h2><p>A wrong digit never ends the game. With Show mistakes on, a digit that breaks the solution turns red; turn it off and mistakes only show once the board is full. Two equal digits in one row, column or box are always marked, because that breaks the rules.</p></div></div>
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#B23C34>5</span>Hints in three steps</h2><p>Hint never gives the answer first. Step one shows where to look. Step two names the technique and marks the cells. Only step three places the digit or removes candidates. If you find the digit yourself after step one, it counts as yours.</p></div></div>
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#4E9A5A>6</span>Ask “Why?”</h2><p>Long-press an empty cell and pick a digit. If a 5 is already in that row, column or box, the coach shows you where. If the rules allow it, the coach only says so; tap Show reasoning to learn whether it's right and why (that counts as one hint step).</p></div></div>
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#3F7FB8>7</span>Technique map and For you</h2><p>Every technique you meet goes on your map: Up next, Learning, Learned. Learn a technique and its hints get shorter. For you on the home page suggests a practice puzzle for the technique you miss most.</p></div></div>
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#C99124>8</span>Master mode</h2><p>Turn on Master mode on the home page for new games: no hints, no highlights, no mistake marks. If you get stuck, you can turn it off from the in-game settings.</p></div></div>
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#C9652A>9</span>Daily puzzle</h2><p>A new puzzle every day, the same for everyone. Solve it without hints and your time goes to the Game Center leaderboard. Solve it every day to grow your streak.</p></div></div>
+      <div class="rise"><div class="panel lesson"><h2><span class=num style=--c:#B23C34>10</span>On iPad</h2><p>Use a keyboard: 1 to 9 place digits, Delete clears, N toggles notes and the arrow keys move. On iPadOS 27 and later you can write digits on the board with Apple Pencil; double-tap or squeeze the Pencil to toggle notes.</p></div></div>
+    </div>
+    <section class="rise" aria-labelledby="tech-h">
+      <div class="panel techniques"><h2 id="tech-h">The twelve techniques</h2><p>A puzzle's level is set by the hardest technique it really needs, so the label never lies.</p><div class="tech-level"><span class="lvl" style="--c:#4E9A5A">Easy</span><ul><li><strong>Naked Single</strong> If a cell's row, column and box leave room for only one digit, that digit goes there.</li><li><strong>Hidden Single</strong> If a digit has only one place left in a row, column or box, it goes there.</li></ul></div><div class="tech-level"><span class="lvl" style="--c:#3F7FB8">Medium</span><ul><li><strong>Pointing</strong> If a digit's candidates in a box all sit in one row or column, remove it from the rest of that line outside the box.</li><li><strong>Claiming</strong> If a digit's candidates in a row or column all fall inside one box, remove it from the rest of that box.</li><li><strong>Naked Pair</strong> Two cells in a house that hold only the same two candidates own those digits; remove them from the rest of the house.</li></ul></div><div class="tech-level"><span class="lvl" style="--c:#C99124">Hard</span><ul><li><strong>Hidden Pair</strong> If two digits can only go in the same two cells of a house, the other candidates in those cells are removed.</li><li><strong>Naked Triple</strong> Three cells that together hold only three candidates own those digits in their house.</li><li><strong>Hidden Triple</strong> If three digits can only go in the same three cells of a house, the other candidates in those cells are removed.</li></ul></div><div class="tech-level"><span class="lvl" style="--c:#C9652A">Expert</span><ul><li><strong>X-Wing</strong> A digit sits in the same two columns in two rows, so it is removed from the rest of those columns.</li><li><strong>Y-Wing</strong> A middle cell and two wings: either way one wing gets the digit, so cells that see both wings lose it.</li></ul></div><div class="tech-level"><span class="lvl" style="--c:#B23C34">Master</span><ul><li><strong>Swordfish</strong> X-Wing with three rows and three columns.</li><li><strong>XYZ-Wing</strong> Either the middle cell or one of its wings must hold the digit, so cells that see all three lose it.</li></ul></div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Muhammed Ünal</span>
+      <span><a href="mailto:muhammedunal.dev@gmail.com">muhammedunal.dev@gmail.com</a> · <a href="guide.html">How to play</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span>
+    </div>
+  </footer>
+</body>
+</html>
