@@ -123,10 +123,9 @@ main.page { gap: 26px; max-width: 800px; }
 .hint-btn { width: 100%; }
 
 /* ---------- ekran görüntüleri ---------- */
-.shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; scrollbar-width: thin; }
-@media (min-width: 900px) { .shots { justify-content: center; } }
-.shot { flex: none; width: 168px; margin: 0; scroll-snap-align: center; text-align: center; }
-.shot img, .shot .slot { display: block; width: 100%; aspect-ratio: 1290 / 2796; border-radius: 22px; }
+.shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; scrollbar-width: thin; justify-content: safe center; }
+.shot { flex: none; width: 200px; margin: 0; scroll-snap-align: center; text-align: center; }
+.shot img, .shot .slot { display: block; width: 100%; aspect-ratio: 1320 / 2868; border-radius: 18px; }
 .shot img { box-shadow: 0 14px 18px rgb(0 0 0 / .3); }
 .shot .slot { border: 2px dashed rgb(246 239 225 / .22); background: rgb(0 0 0 / .12); }
 .shot figcaption { margin-top: 10px; font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--on-table-2); }

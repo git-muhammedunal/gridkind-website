@@ -55,7 +55,7 @@ INDEX = {
         "hint_btn": "Hint", "again_btn": "Again",
         "screens_h": "A look inside",
         "screens_note": "Screenshots arrive with the App Store release.",
-        "screens": ["Shows the way, not the answer", "Ask why a 5 can't go here", "A coach that knows you", "A new puzzle every day", "No penalties, no ads in play"],
+        "screens": ["Learn sudoku as you play", "No penalties, just play", "Shows the way, not the answer", "Wonder why? Just ask", "A coach that knows you", "A new puzzle every day", "Learn something with every puzzle"],
         "cards": [
             ("No penalties", "Mistakes never end your game. No lives, no countdown, no mistake counter, no ads while you play. Showing mistakes is your choice."),
             ("Ask why", "Long-press an empty cell and ask why a digit can or can't go there. The coach answers from the board itself."),
@@ -85,7 +85,7 @@ INDEX = {
         "hint_btn": "İpucu", "again_btn": "Yeniden",
         "screens_h": "Oyundan görüntüler",
         "screens_note": "Ekran görüntüleri App Store'a çıkışla birlikte gelecek.",
-        "screens": ["Cevabı değil yolu gösterir", "Neden 5 olamaz? Sor.", "Seni tanıyan koç", "Her gün yeni bulmaca", "Ceza yok, oyunda reklam yok"],
+        "screens": ["Sudokuyu oynayarak öğren", "Ceza yok, rahat oyna", "Cevabı değil, yolu gösterir", "Neden olmaz? Sor, anlatsın", "Seni tanıyan bir koç", "Her gün yeni bulmaca", "Her bulmacada yeni bir şey öğren"],
         "cards": [
             ("Ceza yok", "Hata oyunu bitirmez. Can yok, geri sayım yok, hata sayacı yok, oynarken reklam yok. Hataları göstermek senin seçimin."),
             ("Neden diye sor", "Boş bir hücreye basılı tut ve bir rakamın oraya neden girip giremeyeceğini sor. Koç yanıtı tahtanın kendisinden verir."),
@@ -236,8 +236,8 @@ PRIVACY = {
 # Ekran görüntüleri: App Store görselleri hazırlanınca dosyalar assets/screens/ altına konur ve buraya yazılır
 # (sıra INDEX[...]["screens"] başlıklarıyla aynı; dil başına ayrı dosya). None olan yuva boş çerçeve olarak çizilir.
 SCREENS = {
-    "en": [None, None, None, None, None],
-    "tr": [None, None, None, None, None],
+    "en": ["en-01-giris.jpg", "en-02-oyun.jpg", "en-03-ipucu.jpg", "en-04-neden.jpg", "en-05-harita.jpg", "en-06-seri.jpg", "en-07-bitis.jpg"],
+    "tr": ["tr-01-giris.jpg", "tr-02-oyun.jpg", "tr-03-ipucu.jpg", "tr-04-neden.jpg", "tr-05-harita.jpg", "tr-06-seri.jpg", "tr-07-bitis.jpg"],
 }
 
 PAGES = ["index.html", "guide.html", "support.html", "privacy.html"]
@@ -490,9 +490,9 @@ def screens(lang: str) -> str:
     a = "" if lang == "en" else "../"
     shots = []
     for n, (file, cap) in enumerate(zip(SCREENS[lang], t["screens"]), 1):
-        inner = (f'<img src="{a}assets/screens/{file}" alt="{html.escape(cap)}" width="1290" height="2796" loading="lazy">'
+        inner = (f'<img src="{a}assets/screens/{file}" alt="{html.escape(cap)}" width="423" height="920" loading="lazy">'
                  if file else '<span class="slot" aria-hidden="true"></span>')
-        shots.append(f'<figure class="shot{"" if file else " empty"}">{inner}<figcaption>{esc(cap)}</figcaption></figure>')
+        shots.append(f'<figure class="shot{"" if file else " empty"}">{inner}{"" if file else f"<figcaption>{esc(cap)}</figcaption>"}</figure>')
     note = "" if all(SCREENS[lang]) else f'<p class="note">{esc(t["screens_note"])}</p>'
     return f"""      <section class="screens rise" aria-labelledby="screens-h">
         <h2 id="screens-h" class="table-h">{esc(t['screens_h'])}</h2>

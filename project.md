@@ -4,7 +4,7 @@ Gridkind iOS oyununun (ayrı repo: `../gridkind`) tanıtım, nasıl oynanır, de
 yayınlanır. Floelings sitesinden (`../floelings-website`) uyarlandı: aynı tek betikli üretim, aynı iki dil düzeni, oyunun kendi
 görünümü. Bu belge siteyi sıfırdan bugünkü haline getirecek kadar eksiksiz tutulur; her değişiklik aynı turda buraya işlenir.
 
-> **Son güncelleme:** 17 Aralık 2026 (site kuruldu ve yayında, Pages açık, sekiz sayfa ve varlıklar 200 döndü; ekran görüntüsü yuvaları boş, App Store görselleri hazırlanınca dolacak).
+> **Son güncelleme:** 17 Aralık 2026 (18 Aralık 2026: ekran görüntüsü yuvaları App Store'un yedi görseliyle doldu; site 17 Aralık'ta kuruldu ve yayında, Pages açık, sekiz sayfa ve varlıklar 200 döndü).
 
 ## Yayın
 
@@ -60,7 +60,7 @@ tr/index.html, tr/guide.html, tr/support.html, tr/privacy.html  Türkçe (üreti
 assets/style.css            ortak stil (elle yazılır)
 assets/site.js              belirme ve ipucu demosu (elle yazılır)
 assets/grain.svg            masa dokusu (üretilir)
-assets/screens/             App Store ekran görüntüleri (şimdilik boş, .gitkeep)
+assets/screens/             App Store görselleri, <dil>-0N-<ad>.jpg (7 × 2 dil, 423×920, JPEG %82)
 assets/logo.png             512 px, oyunun AppIcon.png'sinden (sips)
 assets/apple-touch-icon.png 180 px, aynı kaynaktan
 assets/favicon.png          64 px, aynı kaynaktan
@@ -79,20 +79,23 @@ tools/build.py              site üretici
      (Zeki, turuncu "COACH/KOÇ" rozeti, üç basamak çipi "Where to look · Which technique · The answer" / "Nereye bak · Hangi teknik ·
      Cevap", koçun sözü, hardal "Hint/İpucu" düğmesi, son basamakta "Again/Yeniden"). Boştaki söz: "Stuck? Tap Hint. I'll show you
      where to look first." / "Takıldın mı? İpucu'na dokun. Önce nereye bakacağını göstereyim."
-  3. "A look inside" / "Oyundan görüntüler": beş ekran görüntüsü yuvası (aşağıda), altında başlıkları.
+  3. "A look inside" / "Oyundan görüntüler": App Store'un yedi görseli (aşağıda).
   4. Altı özellik levhası: No penalties, Ask why, A coach that knows you, Honest puzzles, A new puzzle every day, On your device
      offline (Türkçeleri betikte).
   5. Ücretsiz ve Tam sürüm levhaları (yeşil ve hardal onay işaretli listeler; tam sürüm levhası açık hardal `#FFF4D6`, kalınlık
      `#D9B462`), altında reklam notu. Fiyat yazılmaz (ülkeye göre değişir).
   6. Gereksinimler (iOS/iPadOS 26, iki dil) ve "New to sudoku?" bağlantı levhası (ahşap How to play düğmesi).
-- **Ekran görüntüleri:** şimdilik boş (kullanıcı kararı, 17 Ara 2026: App Store görselleri hazırlanınca yüklenecek). Yuvalar
-  kesikli kenarlı boş telefon oranlı çerçeve (1290:2796, köşe 22, 168 px genişlik), üstte "Screenshots arrive with the App Store
-  release." / "Ekran görüntüleri App Store'a çıkışla birlikte gelecek." notu. Başlıklar oyunun §17.5 sırası: Shows the way, not the
-  answer · Ask why a 5 can't go here · A coach that knows you · A new puzzle every day · No penalties, no ads in play (Türkçe:
-  Cevabı değil yolu gösterir · Neden 5 olamaz? Sor. · Seni tanıyan koç · Her gün yeni bulmaca · Ceza yok, oyunda reklam yok).
-  **Doldurmak için:** görseller `assets/screens/` altına konur (ör. `en-01.png`, `tr-01.png`), `build.py`'deki `SCREENS`
-  listelerinde ilgili `None` dosya adıyla değiştirilir, betik çalıştırılır; görsel gelen yuvada çerçeve yerine resim çıkar, hepsi
-  dolunca not kalkar. Görsel boyutu farklıysa `screens()` içindeki `width`/`height` ve CSS `aspect-ratio` güncellenir.
+- **Ekran görüntüleri (18 Ara 2026):** oyunun yedi App Store görseli (oyun §17.5), dil başına ayrı: kaynak
+  `app-store-designer/result-designe/gridkind/output/<dil>/iphone/0N-<ad>.png` (1320×2868), siteye
+  `sips -s format jpeg -s formatOptions 82 -Z 920` ile 423×920 JPEG olarak `assets/screens/<dil>-0N-<ad>.jpg` (~80 KB) yazılır.
+  Sıra: giris, oyun, ipucu, neden, harita, seri, bitis. Başlık görselin içinde olduğu için görselli yuvada `figcaption` yok;
+  başlıklar `alt` metni olarak `INDEX[...]["screens"]`te (görseldeki başlıklarla aynı: EN Learn sudoku as you play · No penalties,
+  just play · Shows the way, not the answer · Wonder why? Just ask · A coach that knows you · A new puzzle every day · Learn something
+  with every puzzle; TR Sudokuyu oynayarak öğren · Ceza yok, rahat oyna · Cevabı değil, yolu gösterir · Neden olmaz? Sor, anlatsın ·
+  Seni tanıyan bir koç · Her gün yeni bulmaca · Her bulmacada yeni bir şey öğren). Yuva 200 px genişlik, oran 1320/2868, köşe 18,
+  aralık 18 px; sıra yatay kaydırmalı, `justify-content: safe center` (sığmayınca soldan başlar, ilk görsel kesilmez). `SCREENS`
+  listesinde `None` olan yuva kesikli boş çerçeve + başlık olarak çizilir ve "Screenshots arrive…" notu çıkar (artık kullanılmıyor).
+  Görseller değişince aynı komutla yeniden üretilip `build.py` çalıştırılır.
 - **Nasıl oynanır:** oyunda ayrı bir "How to play" ekranı olmadığı için kurallar ve oyun davranışından yazıldı. On numaralı levha
   (The rules, Placing digits, Notes, Mistakes, Hints in three steps, Ask "Why?", Technique map and For you, Master mode, Daily puzzle,
   On iPad), numara kareleri seviye renklerinde sırayla; ardından "The twelve techniques" levhası: seviye rozeti (Easy … Master,
@@ -132,13 +135,15 @@ Oyunun masa oyunu sahnesi (oyun §6); tek görünüm, açık/koyu ayrımı yok. 
 
 ## Yapılacaklar
 
-- Ekran görüntüleri: App Store görselleri (`app-store-tasarla`) hazırlanınca yuvalara yüklenecek (yukarıdaki adımlar).
 - App Store bağlantısı: yayından sonra pasif düğme gerçek bağlantı olur.
 - **app-ads.txt:** AdMob, geliştirici sitesinin alan adı kökünde arar (`https://git-muhammedunal.github.io/app-ads.txt`); bu
   site alt yolda olduğu için buraya konmaz. Floelings ile ortak `git-muhammedunal.github.io` reposunun köküne Gridkind'in
   yayıncı satırı eklenir (oyun §20).
 
 ## Karar kaydı
+
+- **18 Ara 2026:** ekran görüntüsü yuvaları App Store görselleriyle doldu (kullanıcı: "görselleri siteye ekle"); beş
+  yuva yedi oldu (oyunun son sırası), görselin içinde başlık olduğu için alt yazı kaldırıldı, görseller 1 MB PNG yerine ~80 KB JPEG.
 
 - **17 Ara 2026:** site kuruldu (kullanıcı: "floelings için yaptığımız site gibi"). Floelings düzeni (tek betik, iki dil, dört sayfa,
   gizlilik metni oyun belgesinden) korundu; görünüm Floelings'in buz dünyası değil, Gridkind'in masa oyunu sahnesi. Canlı demo
