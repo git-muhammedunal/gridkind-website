@@ -126,7 +126,7 @@ main.page { gap: 26px; max-width: 800px; }
 .shots { --edge: max(20px, calc(50vw - 480px)); display: flex; gap: 36px; overflow-x: auto; scroll-snap-type: x mandatory;
   margin: 0 calc(50% - 50vw); padding: 8px var(--edge) 30px; scroll-padding-inline: var(--edge); scrollbar-width: thin; justify-content: safe center; }
 .shot { flex: none; width: 300px; margin: 0; scroll-snap-align: center; text-align: center; }
-.shot img, .shot .slot { display: block; width: 100%; aspect-ratio: 1320 / 2868; border-radius: 18px; }
+.shot img, .shot .slot { display: block; width: 100%; height: auto; aspect-ratio: 1320 / 2868; border-radius: 18px; }
 .shot img { box-shadow: 0 0 0 1px rgb(246 239 225 / .1), 0 16px 26px rgb(0 0 0 / .35); }
 .shot .slot { border: 2px dashed rgb(246 239 225 / .22); background: rgb(0 0 0 / .12); }
 .shot figcaption { margin-top: 10px; font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--on-table-2); }
