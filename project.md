@@ -8,8 +8,8 @@ görünümü. Bu belge siteyi sıfırdan bugünkü haline getirecek kadar eksiks
 
 ## Yayın
 
-- Repo (kurulacak): `https://github.com/git-muhammedunal/gridkind-website` (**public**; ücretsiz hesapta Pages yalnız public
-  repodan yayınlanır, oyunun kodu kendi reposunda kalır). Yerel klasörde `git init` yapıldı; ilk commit ve push kullanıcıda.
+- Repo: `https://github.com/git-muhammedunal/gridkind-website` (**public**; ücretsiz hesapta Pages yalnız public repodan
+  yayınlanır, oyunun kodu kendi reposunda kalır). İlk commit ve push 17 Ara 2026, dal `main`.
 - Pages ayarı (kullanıcı yapar): Settings → Pages → Source "Deploy from a branch" → `main` / `/ (root)`.
 - Adresler (App Store Connect'te İngilizce yerelleştirmeye İngilizce, Türkçeye Türkçe adres girilir):
 
@@ -134,7 +134,7 @@ Oyunun masa oyunu sahnesi (oyun §6); tek görünüm, açık/koyu ayrımı yok. 
 
 - Ekran görüntüleri: App Store görselleri (`app-store-tasarla`) hazırlanınca yuvalara yüklenecek (yukarıdaki adımlar).
 - App Store bağlantısı: yayından sonra pasif düğme gerçek bağlantı olur.
-- GitHub reposu açılıp ilk push ve Pages ayarı (kullanıcı).
+- Pages ayarı (kullanıcı; `gh` kurulu olmadığı için buradan açılamadı).
 - **app-ads.txt:** AdMob, geliştirici sitesinin alan adı kökünde arar (`https://git-muhammedunal.github.io/app-ads.txt`); bu
   site alt yolda olduğu için buraya konmaz. Floelings ile ortak `git-muhammedunal.github.io` reposunun köküne Gridkind'in
   yayıncı satırı eklenir (oyun §20).
