@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PRIVACY_SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "gridkind" / "docs" / "16-gizlilik.md"
 EMAIL = "muhammedunal.dev@gmail.com"
 BASE = "https://git-muhammedunal.github.io/gridkind-website/"
-CSS_VERSION = "2"  # style.css ya da site.js değişince bir artır (Pages önbelleği 10 dk)
+CSS_VERSION = "3"  # style.css ya da site.js değişince bir artır (Pages önbelleği 10 dk)
 YEAR = "2026"
 
 # Oyunun renkleri (gridkind/Sudoku/UI/Theme.swift, docs/06 §6.2)
@@ -490,7 +490,7 @@ def screens(lang: str) -> str:
     a = "" if lang == "en" else "../"
     shots = []
     for n, (file, cap) in enumerate(zip(SCREENS[lang], t["screens"]), 1):
-        inner = (f'<img src="{a}assets/screens/{file}" alt="{html.escape(cap)}" width="423" height="920" loading="lazy">'
+        inner = (f'<img src="{a}assets/screens/{file}" alt="{html.escape(cap)}" width="600" height="1304" loading="lazy">'
                  if file else '<span class="slot" aria-hidden="true"></span>')
         shots.append(f'<figure class="shot{"" if file else " empty"}">{inner}{"" if file else f"<figcaption>{esc(cap)}</figcaption>"}</figure>')
     note = "" if all(SCREENS[lang]) else f'<p class="note">{esc(t["screens_note"])}</p>'

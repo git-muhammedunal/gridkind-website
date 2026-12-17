@@ -4,7 +4,7 @@ Gridkind iOS oyununun (ayrı repo: `../gridkind`) tanıtım, nasıl oynanır, de
 yayınlanır. Floelings sitesinden (`../floelings-website`) uyarlandı: aynı tek betikli üretim, aynı iki dil düzeni, oyunun kendi
 görünümü. Bu belge siteyi sıfırdan bugünkü haline getirecek kadar eksiksiz tutulur; her değişiklik aynı turda buraya işlenir.
 
-> **Son güncelleme:** 17 Aralık 2026 (18 Aralık 2026: ekran görüntüsü şeridi sıkışık görünüyordu: aralık 18→36 px, yuva 200→230 px, şerit ekran genişliğinde, `CSS_VERSION` 2; ekran görüntüsü yuvaları App Store'un yedi görseliyle doldu; site 17 Aralık'ta kuruldu ve yayında, Pages açık, sekiz sayfa ve varlıklar 200 döndü).
+> **Son güncelleme:** 17 Aralık 2026 (18 Aralık 2026: ekran görüntüsü şeridi sıkışık görünüyordu: aralık 18→36 px, yuva 200→230 px, şerit ekran genişliğinde, `CSS_VERSION` 2; ardından kullanıcı "genişlikleri arttır" dedi: yuva 300 px (dar ekranda 250), görseller 600×1304, `CSS_VERSION` 3; ekran görüntüsü yuvaları App Store'un yedi görseliyle doldu; site 17 Aralık'ta kuruldu ve yayında, Pages açık, sekiz sayfa ve varlıklar 200 döndü).
 
 ## Yayın
 
@@ -60,7 +60,7 @@ tr/index.html, tr/guide.html, tr/support.html, tr/privacy.html  Türkçe (üreti
 assets/style.css            ortak stil (elle yazılır)
 assets/site.js              belirme ve ipucu demosu (elle yazılır)
 assets/grain.svg            masa dokusu (üretilir)
-assets/screens/             App Store görselleri, <dil>-0N-<ad>.jpg (7 × 2 dil, 423×920, JPEG %82)
+assets/screens/             App Store görselleri, <dil>-0N-<ad>.jpg (7 × 2 dil, 600×1304, JPEG %82)
 assets/logo.png             512 px, oyunun AppIcon.png'sinden (sips)
 assets/apple-touch-icon.png 180 px, aynı kaynaktan
 assets/favicon.png          64 px, aynı kaynaktan
@@ -87,12 +87,12 @@ tools/build.py              site üretici
   6. Gereksinimler (iOS/iPadOS 26, iki dil) ve "New to sudoku?" bağlantı levhası (ahşap How to play düğmesi).
 - **Ekran görüntüleri (18 Ara 2026):** oyunun yedi App Store görseli (oyun §17.5), dil başına ayrı: kaynak
   `app-store-designer/result-designe/gridkind/output/<dil>/iphone/0N-<ad>.png` (1320×2868), siteye
-  `sips -s format jpeg -s formatOptions 82 -Z 920` ile 423×920 JPEG olarak `assets/screens/<dil>-0N-<ad>.jpg` (~80 KB) yazılır.
+  `sips -s format jpeg -s formatOptions 82 -Z 1304` ile 600×1304 JPEG olarak `assets/screens/<dil>-0N-<ad>.jpg` (~130 KB; 300 px yuvanın retina karşılığı) yazılır.
   Sıra: giris, oyun, ipucu, neden, harita, seri, bitis. Başlık görselin içinde olduğu için görselli yuvada `figcaption` yok;
   başlıklar `alt` metni olarak `INDEX[...]["screens"]`te (görseldeki başlıklarla aynı: EN Learn sudoku as you play · No penalties,
   just play · Shows the way, not the answer · Wonder why? Just ask · A coach that knows you · A new puzzle every day · Learn something
   with every puzzle; TR Sudokuyu oynayarak öğren · Ceza yok, rahat oyna · Cevabı değil, yolu gösterir · Neden olmaz? Sor, anlatsın ·
-  Seni tanıyan bir koç · Her gün yeni bulmaca · Her bulmacada yeni bir şey öğren). Yuva 230 px genişlik (≤620 px ekranda 200), oran
+  Seni tanıyan bir koç · Her gün yeni bulmaca · Her bulmacada yeni bir şey öğren). Yuva 300 px genişlik (≤620 px ekranda 250), oran
   1320/2868, köşe 18, aralık 36 px (dar ekranda 22); gölge `0 0 0 1px` açık kenar çizgisi + `0 16px 26px` koyu gölge (koyu
   görseller koyu masada birbirine karışmasın diye). Şerit 1000 px kutudan taşar, ekran genişliğinde (`margin: 0 calc(50% - 50vw)`),
   iç boşluk ve `scroll-padding-inline` `--edge: max(20px, calc(50vw - 480px))` ile ilk görsel içerik hizasında başlar; yatay
@@ -145,7 +145,7 @@ Oyunun masa oyunu sahnesi (oyun §6); tek görünüm, açık/koyu ayrımı yok. 
 
 ## Karar kaydı
 
-- **18 Ara 2026:** ekran görüntüleri sıkışık görünüyordu (kullanıcı): 200 px yuvalar 18 px aralıkla koyu zeminde bitişik bir duvar gibiydi ve şerit 960 px kutuda kesiliyordu. Aralık 36 px, yuva 230 px, ince açık kenar çizgisi, şerit ekran genişliğine taşındı. Okları olan JS kaydırıcı yine reddedildi (CSS kaydırma yeterli).
+- **18 Ara 2026:** ekran görüntüleri sıkışık görünüyordu (kullanıcı): 200 px yuvalar 18 px aralıkla koyu zeminde bitişik bir duvar gibiydi ve şerit 960 px kutuda kesiliyordu. Aralık 36 px, yuva 230 px, ince açık kenar çizgisi, şerit ekran genişliğine taşındı. Aynı gün kullanıcı görselleri yine küçük buldu: yuva 300 px (dar ekranda 250), görseller retina için 600×1304'e yeniden üretildi. Okları olan JS kaydırıcı yine reddedildi (CSS kaydırma yeterli).
 - **18 Ara 2026:** ekran görüntüsü yuvaları App Store görselleriyle doldu (kullanıcı: "görselleri siteye ekle"); beş
   yuva yedi oldu (oyunun son sırası), görselin içinde başlık olduğu için alt yazı kaldırıldı, görseller 1 MB PNG yerine ~80 KB JPEG.
 
