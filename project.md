@@ -4,13 +4,13 @@ Gridkind iOS oyununun (ayrı repo: `../gridkind`) tanıtım, nasıl oynanır, de
 yayınlanır. Floelings sitesinden (`../floelings-website`) uyarlandı: aynı tek betikli üretim, aynı iki dil düzeni, oyunun kendi
 görünümü. Bu belge siteyi sıfırdan bugünkü haline getirecek kadar eksiksiz tutulur; her değişiklik aynı turda buraya işlenir.
 
-> **Son güncelleme:** 17 Aralık 2026 (site kuruldu; ekran görüntüsü yuvaları boş, App Store görselleri hazırlanınca dolacak).
+> **Son güncelleme:** 17 Aralık 2026 (site kuruldu ve yayında, Pages açık, sekiz sayfa ve varlıklar 200 döndü; ekran görüntüsü yuvaları boş, App Store görselleri hazırlanınca dolacak).
 
 ## Yayın
 
 - Repo: `https://github.com/git-muhammedunal/gridkind-website` (**public**; ücretsiz hesapta Pages yalnız public repodan
   yayınlanır, oyunun kodu kendi reposunda kalır). İlk commit ve push 17 Ara 2026, dal `main`.
-- Pages ayarı (kullanıcı yapar): Settings → Pages → Source "Deploy from a branch" → `main` / `/ (root)`.
+- Pages ayarı (17 Ara 2026'da kullanıcı yaptı, site yayında): Settings → Pages → Source "Deploy from a branch" → `main` / `/ (root)`.
 - Adresler (App Store Connect'te İngilizce yerelleştirmeye İngilizce, Türkçeye Türkçe adres girilir):
 
 | Ne | İngilizce | Türkçe |
@@ -134,7 +134,6 @@ Oyunun masa oyunu sahnesi (oyun §6); tek görünüm, açık/koyu ayrımı yok. 
 
 - Ekran görüntüleri: App Store görselleri (`app-store-tasarla`) hazırlanınca yuvalara yüklenecek (yukarıdaki adımlar).
 - App Store bağlantısı: yayından sonra pasif düğme gerçek bağlantı olur.
-- Pages ayarı (kullanıcı; `gh` kurulu olmadığı için buradan açılamadı).
 - **app-ads.txt:** AdMob, geliştirici sitesinin alan adı kökünde arar (`https://git-muhammedunal.github.io/app-ads.txt`); bu
   site alt yolda olduğu için buraya konmaz. Floelings ile ortak `git-muhammedunal.github.io` reposunun köküne Gridkind'in
   yayıncı satırı eklenir (oyun §20).
