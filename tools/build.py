@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PRIVACY_SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "gridkind" / "docs" / "16-gizlilik.md"
 EMAIL = "muhammedunal.dev@gmail.com"
 BASE = "https://git-muhammedunal.github.io/gridkind-website/"
-CSS_VERSION = "1"  # style.css ya da site.js değişince bir artır (Pages önbelleği 10 dk)
+CSS_VERSION = "2"  # style.css ya da site.js değişince bir artır (Pages önbelleği 10 dk)
 YEAR = "2026"
 
 # Oyunun renkleri (gridkind/Sudoku/UI/Theme.swift, docs/06 §6.2)
